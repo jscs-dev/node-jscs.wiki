@@ -1,11 +1,15 @@
 ## Plugin example
 
-./lib/index.js:
+./lib/index.js [Configuration](https://github.com/jscs-dev/node-jscs/blob/master/lib/config/configuration.js):
 ```js
+/**
+ * @param {Configuration} conf
+ */
 module.exports = function (conf) {
-  // plugin loading: https://github.com/jscs-dev/node-jscs/blob/master/lib/config/configuration.js
+  // plugin loading:
   conf.registerRule(require('./rules/your-rule.js'));
-  conf.registerPreset('red-moo', require('./presets/red-moo-preset.json'));
+  conf.registerPreset('red-moo', require('../presets/red-moo-preset.json'));
+  // conf.registerReporter('moonlight', require('./reporters/moonlight.js'));
 };
 ```
 
@@ -21,7 +25,7 @@ module.exports = function (conf) {
 }
 ```
 
-./lib/rules/your-rule.js (here you can take a look at rules in `jscs` repo):
+./lib/rules/your-rule.js (here you can take a look at [rules in `jscs` repo](https://github.com/jscs-dev/node-jscs/tree/master/lib/rules)):
 ```js
 module.exports = function () {};
 module.exports.prototype.getOptionName = function () {
@@ -48,7 +52,7 @@ module.exports.prototype.check = function (file, errors) {
 };
 ```
 
-./lib/preset/red-moo-preset.json
+./presets/red-moo-preset.json ([presets in `jscs` repo](https://github.com/jscs-dev/node-jscs/tree/master/presets)):
 ```json
 {
   "yourRule": {
@@ -57,6 +61,27 @@ module.exports.prototype.check = function (file, errors) {
 }
 ```
 
+./lib/reporters/moonlight.js ([Errors](https://github.com/jscs-dev/node-jscs/blob/master/lib/errors.js), [reporters](https://github.com/jscs-dev/node-jscs/tree/master/lib/reporters)):
+```js
+/**
+ * @param {Errors[]} errorsCollection
+ */
+module.exports = function(errorsCollection) {
+    /**
+     * Formatting every error set.
+     */
+    errorsCollection.forEach(function(errors) {
+        if (!errors.isEmpty()) {
+            /**
+             * Formatting every single error.
+             */
+            errors.getErrorList().forEach(function(error) {
+                console.log(errors.explainError(error) + '\n');
+            });
+        }
+    });
+};
+```
 ## Using your plugin
 
 To load plugin you should just add it to `plugins` (or add your rules to `additionalRules` before v1.8):
@@ -75,4 +100,9 @@ To load plugin you should just add it to `plugins` (or add your rules to `additi
   "additionalRules": ["node_modules/your-plugin-package-name/lib/rules/*.js"],
   "yourRule": true
 }
+```
+
+Via [`--reporter` CLI option](https://github.com/jscs-dev/node-jscs#cli) you can pass your own reporter:
+```
+jscs --reporter=./node_modules/your-plugin-package-name/lib/reporters/moonlight.js
 ```
