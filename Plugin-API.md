@@ -1,13 +1,24 @@
-# Plugin API
-
 ## Plugin example
 
-index.js:
+./lib/index.js:
 ```js
 module.exports = function (conf) {
-  // plugin loading
-  conf.registerRule(require('./lib/rules/your-rule.js'));
+  // plugin loading: https://github.com/jscs-dev/node-jscs/blob/master/lib/config/configuration.js
+  conf.registerRule(require('./rules/your-rule.js'));
+  conf.registerPreset('red-moo', require('./presets/red-moo-preset.json'));
 };
+```
+
+./package.json:
+```js
+{
+  "devDependencies": {
+    "jscs": ">=1.8.0 <2.0.0"
+  },
+  "peerDependencies": {
+    "jscs": ">=1.8.0 <2.0.0"
+  }
+}
 ```
 
 ./lib/rules/your-rule.js (here you can take a look at rules in `jscs` repo):
@@ -37,14 +48,11 @@ module.exports.prototype.check = function (file, errors) {
 };
 ```
 
-./package.json:
-```js
+./lib/preset/red-moo-preset.json
+```json
 {
-  "devDependencies": {
-    "jscs": ">=1.8.0 <2.0.0"
-  },
-  "peerDependencies": {
-    "jscs": ">=1.8.0 <2.0.0"
+  "yourRule": {
+    "color": "red"
   }
 }
 ```
