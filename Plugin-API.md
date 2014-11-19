@@ -91,7 +91,7 @@ var Checker = require('jscs/lib/checker');
 var checker = new Checker();
 checker.configure({
   // Put here explicit path to main plugin file
-  plugin: ['./lib/index.js']
+  plugins: ['./lib/index.js']
 });
 ```
 
