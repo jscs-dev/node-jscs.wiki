@@ -82,6 +82,19 @@ module.exports = function(errorsCollection) {
     });
 };
 ```
+
+## Testing environment
+
+If you'll will have a trouble with loading plugin in testing environment just put explicit relative path to main plugin file and all be fine:
+```js
+var Checker = require('jscs/lib/checker');
+var checker = new Checker();
+checker.configure({
+  // Put here explicit path to main plugin file
+  plugin: ['./lib/index.js']
+});
+```
+
 ## Using your plugin
 
 To load plugin you should just add it to `plugins` (or add your rules to `additionalRules` before v1.8):
