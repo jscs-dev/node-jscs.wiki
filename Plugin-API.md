@@ -18,9 +18,6 @@ module.exports = function (conf) {
 {
   "devDependencies": {
     "jscs": ">=1.8.0 <2.0.0"
-  },
-  "peerDependencies": {
-    "jscs": ">=1.8.0 <2.0.0"
   }
 }
 ```
