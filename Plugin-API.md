@@ -1,6 +1,19 @@
 ## Plugin example
 
-./lib/index.js [Configuration](https://github.com/jscs-dev/node-jscs/blob/master/lib/config/configuration.js):
+You need:
+```
+your-package/
+  package.json
+  lib/index.js
+  lib/presets/
+    red-moo-presets.json
+  lib/rules/
+    your-rule.js
+  lib/reporters/
+    moonlight.js
+```
+
+File `./lib/index.js` (you'll find public API of [Configuration](https://github.com/jscs-dev/node-jscs/blob/master/lib/config/configuration.js) in sources):
 ```js
 /**
  * @param {Configuration} conf
@@ -9,7 +22,7 @@ module.exports = function (conf) {
   // plugin loading:
   conf.registerRule(require('./rules/your-rule.js'));
   conf.registerPreset('red-moo', require('../presets/red-moo-preset.json'));
-  // conf.registerReporter('moonlight', require('./reporters/moonlight.js'));
+  // not supported: conf.registerReporter('moonlight', require('./reporters/moonlight.js'));
 };
 ```
 
