@@ -13,20 +13,20 @@ your-package/
     moonlight.js
 ```
 
-File `./lib/index.js` (you'll find public API of [Configuration](https://github.com/jscs-dev/node-jscs/blob/master/lib/config/configuration.js) in sources):
+In file `./your-package/lib/index.js` (you'll find public API of [Configuration](https://github.com/jscs-dev/node-jscs/blob/master/lib/config/configuration.js) in sources):
 ```js
 /**
  * @param {Configuration} conf
  */
 module.exports = function (conf) {
   // plugin loading:
-  conf.registerRule(require('./rules/your-rule.js'));
-  conf.registerPreset('red-moo', require('../presets/red-moo-preset.json'));
+  conf.registerRule(require('./rules/your-rule.js')); // registering you rule
+  conf.registerPreset('red-moo', require('../presets/red-moo-preset.json')); // and your preset
   // not supported: conf.registerReporter('moonlight', require('./reporters/moonlight.js'));
 };
 ```
 
-./package.json:
+In `./your-package/package.json` you need to define `jscs` dev dependency:
 ```js
 {
   "devDependencies": {
@@ -35,7 +35,7 @@ module.exports = function (conf) {
 }
 ```
 
-./lib/rules/your-rule.js (here you can take a look at [rules in `jscs` repo](https://github.com/jscs-dev/node-jscs/tree/master/lib/rules)):
+In `./your-package/lib/rules/your-rule.js` (here you can take a look at [rules in `jscs` repo](https://github.com/jscs-dev/node-jscs/tree/master/lib/rules)):
 ```js
 module.exports = function () {};
 module.exports.prototype.getOptionName = function () {
@@ -62,7 +62,7 @@ module.exports.prototype.check = function (file, errors) {
 };
 ```
 
-./presets/red-moo-preset.json ([presets in `jscs` repo](https://github.com/jscs-dev/node-jscs/tree/master/presets)):
+In `./your-package/presets/red-moo-preset.json` (see also [presets in `jscs` repo](https://github.com/jscs-dev/node-jscs/tree/master/presets) as examples):
 ```json
 {
   "yourRule": {
@@ -71,7 +71,7 @@ module.exports.prototype.check = function (file, errors) {
 }
 ```
 
-./lib/reporters/moonlight.js ([Errors](https://github.com/jscs-dev/node-jscs/blob/master/lib/errors.js), [reporters](https://github.com/jscs-dev/node-jscs/tree/master/lib/reporters)):
+In `./your-package/lib/reporters/moonlight.js` ([Errors API](https://github.com/jscs-dev/node-jscs/blob/master/lib/errors.js), and [reporters](https://github.com/jscs-dev/node-jscs/tree/master/lib/reporters) as examples):
 ```js
 /**
  * @param {Errors[]} errorsCollection
@@ -107,9 +107,17 @@ checker.configure({
 
 ## Using your plugin
 
-To load plugin you should just add it to `plugins` (or add your rules to `additionalRules` before v1.8):
+To load and use your plugin you should just add it to `plugins` (or add your rules to `additionalRules` before v1.8). You can provide here relative path for local plugins, or just name for npm modules:
 
-.jscsrc with `plugins` list
+`.jscsrc` example with plugin as **local** module:
+```json
+{
+  "plugins": ["./your-package"],
+  "yourRule": true
+}
+```
+
+`.jscsrc` example with plugin as **npm** module:
 ```json
 {
   "plugins": ["your-plugin-package-name"],
@@ -117,15 +125,15 @@ To load plugin you should just add it to `plugins` (or add your rules to `additi
 }
 ```
 
-.jscsrc with `additionalRules` list
+Usign your plugin via deprecated `additionalRules` option:
 ```json
 {
-  "additionalRules": ["node_modules/your-plugin-package-name/lib/rules/*.js"],
+  "additionalRules": ["your-package/lib/rules/*.js"],
   "yourRule": true
 }
 ```
 
-Via [`--reporter` CLI option](https://github.com/jscs-dev/node-jscs#cli) you can pass your own reporter:
+Reporters could be loaded only via command line atm. You can pass your own reporter to [`--reporter` CLI option](https://github.com/jscs-dev/node-jscs#cli):
 ```
-jscs --reporter=./node_modules/your-plugin-package-name/lib/reporters/moonlight.js
+jscs --reporter=./your-package/lib/reporters/moonlight.js
 ```
