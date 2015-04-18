@@ -120,7 +120,7 @@ To load and use your plugin you should just add it to `plugins` (or add your rul
 `.jscsrc` example with plugin as **npm** module:
 ```json
 {
-  "plugins": ["your-plugin-package-name"],
+  "plugins": ["your-package"],
   "yourRule": true
 }
 ```
