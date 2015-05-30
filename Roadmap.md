@@ -1,6 +1,8 @@
 ## 2.0
 
-* [ ]  Add fix field to the rule declarations
-* [ ]  Add at least one rule with "fix" field
+* [ ]  Add fix field to the rule declarations (https://github.com/jscs-dev/node-jscs/issues/1113)
+* [ ]  Add at least one rule with "fix" field 
 * [ ] Land as many ES6-only rules as possible - https://github.com/jscs-dev/node-jscs/issues?q=is%3Aopen+is%3Aissue+label%3A%22new+rule%22+label%3Aesnext
 * [ ] Land all reviewed PRs
+* [ ] `babel-jscs` should be a parser for `esnext` field for better ES6/7 and JSX support (https://github.com/jscs-dev/node-jscs/issues/1353)
+* [ ] Make JSDoc plugin part of JSCS dist (https://github.com/jscs-dev/node-jscs/issues/1359)
