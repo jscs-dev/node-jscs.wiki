@@ -6,3 +6,4 @@
 * [ ] Land all reviewed PRs
 * [ ] `babel-jscs` should be a parser for `esnext` field for better ES6/7 and JSX support (https://github.com/jscs-dev/node-jscs/issues/1353)
 * [ ] Make JSDoc plugin part of JSCS dist (https://github.com/jscs-dev/node-jscs/issues/1359)
+* [ ] Change default value of `maxError` option to 50 (https://github.com/jscs-dev/node-jscs/issues/681)
