@@ -4,7 +4,7 @@
 * `1` - Fatal error, can't execute jscs
 * `2` - Code style errors
 * `3` - No input files specified
-* `4` - Missing jscs config
+* `4` - Missing config
 * `5` - Config is corrupted 
 * `6` - Specified reporter doesn't exist
 * `7` - Auto-configuration error
