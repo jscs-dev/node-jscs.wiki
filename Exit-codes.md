@@ -8,4 +8,3 @@
 * `5` - Config is corrupted 
 * `6` - Specified reporter doesn't exist
 * `7` - Auto-configuration error
-* `7` - Config source is corrupted
