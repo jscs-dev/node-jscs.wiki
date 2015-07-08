@@ -118,7 +118,7 @@ To load and use your plugin you should just add it to `plugins` (or add your rul
 ```
 
 `.jscsrc` example with plugin as **npm** module:
-```json
+```js
 {
 
   // If you package called "jscs-your-package" you can omit "jscs-" prefix in jscs config 
