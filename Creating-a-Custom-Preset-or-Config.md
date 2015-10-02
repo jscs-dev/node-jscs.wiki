@@ -17,3 +17,18 @@ The shared config file itself doesn't need to change. It is just a regular `.jsc
   "disallowCapitalizedComments": null // you can also just null a rule to label it for later
 }
 ```
+
+## Creating the Package
+You will need to publish a npm package with your config file (`.jscs.json` or `.jscsrc`) as the main file.
+It's recommended that the package name starts with `jscs-preset-` or with `jscs-config-` to help with searching for presets on npm and as well as making it easier to use in your configs; e.g. `"preset": "awesome"` instead of `"preset": "jscs-preset-awesome"`.
+
+> You can also share multiple presets in one package and use them like ”preset”: “awesome/super-awesome”, provided that you have `super-awesome.{json, js}` in your package root directory.
+
+```js
+// example package.json in `jscs-config-awesome`
+{
+  “name”: “jscs-config-awesome”, // or "jscs-preset-awesome"
+  “version”: “1.0.0”,
+  “main”: “jscs.json” // or ".jscsrc"
+}
+```
