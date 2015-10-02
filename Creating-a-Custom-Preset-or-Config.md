@@ -2,7 +2,7 @@
 
 For regular projects, using the built-in preset/config such as the airbnb, google, or jquery preset may be good enough.
 However, it may be more useful to share your config files across your company's projects or your own ecosystem of projects.
-You can either create an npm package to share, or just link to a local file.
+You can either create an npm package to share, or just link to a local file. Check out [npm](https://www.npmjs.com/search?q=jscs-preset) for examples.
 
 ## Creating the Config
 The shared config file itself doesn't need to change. It is just a regular `.jscs.json` or `.jscsrc` file.
