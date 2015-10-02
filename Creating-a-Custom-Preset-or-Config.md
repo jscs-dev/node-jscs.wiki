@@ -8,17 +8,6 @@ You can either create an npm package to share, or just link to a local file. Che
 ## Creating the Config
 The shared config file itself doesn't need to change. It is just a regular `.jscs.json` or `.jscsrc` file.
 
-```js
-// example .jscsrc using a custom preset
-// assuming the preset package name is `jscs-config-awesome`
-{
-  "preset": "awesome",
-  "disallowEmptyBlocks": false // an example of disabling a preset rule with false
-  "disallowArrowFunctions": null // an example of disabling a preset rule with null
-  "disallowCapitalizedComments": null // you can also just null a rule to label it for later
-}
-```
-
 ## Creating the Package
 You will need to publish a npm package with your config file (`.jscs.json` or `.jscsrc`) as the main file.
 
@@ -34,3 +23,32 @@ It's recommended that the package name starts with `jscs-preset-` or with `jscs-
   “main”: “jscs.json” // or ".jscsrc"
 }
 ```
+
+Then you can [publish](https://docs.npmjs.com/getting-started/publishing-npm-packages) your package on npm and start using it in your projects.
+
+### Using a Config
+You can use it like any other built-in preset.
+
+```js
+// example .jscsrc using a custom preset
+// assuming the preset package name is `jscs-config-awesome`
+{
+  "preset": "awesome",
+  "disallowEmptyBlocks": false // an example of disabling a preset rule with false
+  "disallowArrowFunctions": null // an example of disabling a preset rule with null
+  "disallowCapitalizedComments": null // you can also just null a rule to label it for later
+}
+
+Just make sure that your package is installed:
+
+```js
+// package.json
+{
+  "devDependencies": {
+    "jscs": "2.2.1",
+    "jscs-config-awesome": "1.0.0"
+  }
+}
+```
+
+Have fun making your own configs!
