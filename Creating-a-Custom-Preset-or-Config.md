@@ -9,7 +9,7 @@ You can either create an npm package to share, or just link to a local file. Che
 The shared config file itself doesn't need to change. It is just a regular `.jscs.json` or `.jscsrc` file.
 
 ## Creating the Package
-You will need to publish a npm package with your config file (`.jscs.json` or `.jscsrc`) as the main file.
+You will need to publish a npm package with your config file (`.jscs.json` or `.jscsrc`) as the `main` file.
 
 It's recommended that the package name starts with `jscs-preset-` or with `jscs-config-` to help with searching for presets on npm and as well as making it easier to use in your configs; e.g. `"preset": "awesome"` instead of `"preset": "jscs-preset-awesome"`.
 
