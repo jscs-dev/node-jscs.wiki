@@ -2,6 +2,7 @@
 
 For regular projects, using the built-in [preset/config](http://jscs.info/overview#presets) such as the airbnb, google, or jquery preset may be good enough.
 However, it may be more useful to share your config files across your company's projects or your own ecosystem of projects.
+
 You can either create an npm package to share, or just link to a local file. Check out [npm](https://www.npmjs.com/search?q=jscs-preset) for examples.
 
 ## Creating the Config
@@ -20,6 +21,7 @@ The shared config file itself doesn't need to change. It is just a regular `.jsc
 
 ## Creating the Package
 You will need to publish a npm package with your config file (`.jscs.json` or `.jscsrc`) as the main file.
+
 It's recommended that the package name starts with `jscs-preset-` or with `jscs-config-` to help with searching for presets on npm and as well as making it easier to use in your configs; e.g. `"preset": "awesome"` instead of `"preset": "jscs-preset-awesome"`.
 
 > You can also share multiple presets in one package and use them like ”preset”: “awesome/super-awesome”, provided that you have `super-awesome.{json, js}` in your package root directory.
