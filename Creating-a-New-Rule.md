@@ -2,6 +2,8 @@ This is a new contributors guide to writing new rules and submitting them as con
 
 > Feel free to submit a work in progress PR and ask for feedback or help with ASTs or our APIs. It can be difficult when first learning about ASTs but it picks up quickly!
 
+Check out (CONTRIBUTING.md](https://github.com/jscs-dev/node-jscs/blob/master/CONTRIBUTING.md) as well!
+
 * `lib/rules` has rules with hyphen separated file names. For example: `disallow-anonymous-functions.js`. Each rule is accompanied by JS doc style documentation at the beginning which is used on the website, e.g. http://jscs.info/rule/disallowAnonymousFunctions.
 * `test/specs/rules` contains tests for each rule, one per file.
 *  JSCS uses [mocha](https://mochajs.org/) to run its tests.
