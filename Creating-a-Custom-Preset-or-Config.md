@@ -38,6 +38,7 @@ You can use it like any other built-in preset.
   "disallowArrowFunctions": null // an example of disabling a preset rule with null
   "disallowCapitalizedComments": null // you can also just null a rule to label it for later
 }
+```
 
 Just make sure that your package is installed:
 
